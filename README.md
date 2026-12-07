@@ -142,6 +142,6 @@ Issues and pull requests are welcome. If something breaks while switching an acc
 
 ## License
 
-[MIT](LICENSE) © 2026 S M Munemul Islam. Maintained by [S M Munemul Islam](https://github.com/AbdulMunemulTalha). Based on [AccountDeck](https://github.com/nadim-sheikh/AccountDeck) by Nadim Sheikh.
+[MIT](LICENSE) © 2026 S M Munemul Islam. Maintained by [S M Munemul Islam](https://github.com/AbdulMunemulTalha).
 
 AccountDeck is an independent project. It isn't made by, endorsed by or affiliated with Anthropic or OpenAI. Claude, Claude Code, Codex and ChatGPT are trademarks of their owners.
