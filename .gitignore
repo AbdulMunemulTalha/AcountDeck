@@ -1,0 +1,12 @@
+.DS_Store
+# build output (installers go in GitHub Releases, not in git)
+mac/build/
+mac/dist/
+windows/node_modules/
+windows/dist/
+*.dmg
+*.exe
+*.blockmap
+
+# The current Mac download is kept in the repo too
+!download/*.dmg
