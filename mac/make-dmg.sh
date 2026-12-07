@@ -27,5 +27,7 @@ Made by S M Munemul Islam — https://github.com/AbdulMunemulTalha
 TXT
 hdiutil create -volname "AccountDeck $VER" -srcfolder $STAGE -ov -format UDZO -fs HFS+ "dist/AccountDeck-$VER.dmg" >/dev/null
 rm -rf $STAGE
-open ~/Applications/AccountDeck.app   # build.sh closed it; bring it back
+if [ -z "$CI" ]; then
+  open ~/Applications/AccountDeck.app   # build.sh closed it; bring it back (skipped on CI)
+fi
 echo "Made: dist/AccountDeck-$VER.dmg"

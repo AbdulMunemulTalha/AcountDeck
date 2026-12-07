@@ -1,0 +1,58 @@
+name: Build macOS DMG
+
+# Builds AccountDeck for Mac on a GitHub-hosted Mac, then puts the DMG on a
+# release and in download/. Start it from the Actions tab: "Run workflow".
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the DMG to
+        required: true
+        default: v1.5.2
+      update_repo_copy:
+        description: Also replace the DMG in download/ on main
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build app and DMG
+        run: zsh mac/make-dmg.sh
+
+      - name: Find DMG
+        id: dmg
+        run: |
+          DMG=$(ls mac/dist/AccountDeck-*.dmg)
+          echo "path=$DMG" >> "$GITHUB_OUTPUT"
+          echo "name=$(basename "$DMG")" >> "$GITHUB_OUTPUT"
+          ls -la "$DMG"
+
+      - name: Keep DMG as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.dmg.outputs.name }}
+          path: ${{ steps.dmg.outputs.path }}
+
+      - name: Attach DMG to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ inputs.tag }}" "${{ steps.dmg.outputs.path }}" --clobber -R "$GITHUB_REPOSITORY"
+
+      - name: Replace DMG in download/
+        if: ${{ inputs.update_repo_copy }}
+        run: |
+          rm -f download/AccountDeck-*.dmg
+          cp "${{ steps.dmg.outputs.path }}" download/
+          git add -A download
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git config user.name "Talha"
+          git config user.email "75364977+AbdulMunemulTalha@users.noreply.github.com"
+          git commit -m "Update macOS DMG (built by GitHub Actions)"
+          git push
